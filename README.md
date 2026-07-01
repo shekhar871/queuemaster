@@ -1,6 +1,6 @@
 # QueueMaster
 
-QueueMaster is a simple customer queue management web application for small businesses such as barbers, clinics, banks, passport offices, and restaurants. A business owner can add customers to a queue, mark them as being served, complete their service, remove them, and view the current active queue.
+QueueMaster is a customer queue management app for small businesses like clinics, barber shops, banks, and restaurants. It lets the owner add customers, mark who is being served, complete a customer, remove a customer, and see the current queue.
 
 ## Tech Stack
 
@@ -81,8 +81,6 @@ docker compose up --build
 
 - Frontend: `http://localhost:3000`
 - Backend queue endpoint: `http://localhost:5000/api/customers`
-- Backend health endpoint: `http://localhost:5000/health`
-
 API endpoints:
 
 - `POST /api/customers` with body `{ "name": "Customer Name" }`
@@ -93,8 +91,8 @@ API endpoints:
 
 ## Assumptions
 
-- Duplicate customer names are allowed because each customer receives a unique generated id.
-- Completed customers are removed from the main active queue and stored separately in memory. They are not returned by `GET /api/customers`, keeping the main queue focused on active work.
-- Queue order is strictly FIFO by `createdAt`. Waiting customers are shown before customers marked as being served.
-- If the queue is empty, the frontend shows a friendly "No customers waiting" message.
+- Duplicate names are allowed. Each customer has a unique id.
+- Completed customers are removed from the active queue and kept separately in memory.
+- Queue order is FIFO by `createdAt`. Waiting customers are shown before customers being served.
+- If the queue is empty, the frontend shows "No customers waiting".
 - In-memory storage is reset whenever the backend container restarts.
