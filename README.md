@@ -101,16 +101,8 @@ API endpoints:
 
 ## If I Had Another 3 Hours
 
-- Add persistent database storage.
-- Add authentication for business owners.
-- Add automated tests for backend endpoints and key frontend flows.
-- Add notifications or estimated wait times.
-- Improve the UI with filters, search, and a recently completed section.
+I would add a small database first so the queue survives restarts. After that, I would add a basic test suite for the API and the main React flow, then improve the queue screen with a simple recently completed section.
 
 ## Compromises Made Due to 1-Hour Time Constraint
 
-- Used in-memory arrays instead of a database.
-- Kept the UI simple and focused on core queue actions.
-- Did not add authentication or multi-business tenant support.
-- Did not include a formal test suite.
-- Completed customers are tracked internally but not exposed in a separate UI section.
+I kept storage in memory and focused the UI only on the required queue actions. Completed customers are tracked by the backend but not shown in a separate frontend view yet.
