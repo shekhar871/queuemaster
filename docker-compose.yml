@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: queuemaster-backend
+    environment:
+      PORT: 5000
+      FRONTEND_ORIGIN: http://localhost:3000
+    ports:
+      - "5000:5000"
+    networks:
+      - queuemaster-network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5000
+    container_name: queuemaster-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    networks:
+      - queuemaster-network
+
+networks:
+  queuemaster-network:
+    driver: bridge

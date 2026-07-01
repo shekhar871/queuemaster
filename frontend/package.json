@@ -1,0 +1,19 @@
+{
+  "name": "queuemaster-frontend",
+  "version": "1.0.0",
+  "description": "QueueMaster React frontend",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "start": "serve -s dist -l 3000"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^6.4.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "serve": "^14.2.1"
+  },
+  "devDependencies": {}
+}
